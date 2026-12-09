@@ -624,6 +624,11 @@ else
 		Ksource = complex(real(Ksource),imag(Ksource));
 	end
 
+	save_format = '-v7.3';
+	if exist('OCTAVE_VERSION', 'builtin')
+		save_format = '-mat7-binary';
+	end
+
 	if strcmp(operation,'filesetup')
 		save(outfile,...
 		'fdtdgrid','Cmaterial','Dmaterial','C','D',...
@@ -636,7 +641,7 @@ else
 		'structure','f_ex_vec','exdetintegral','f_vec','Pupil',...
 		'D_tilde','k_det_obs_global','air_interface','intmatprops','use_bli',...
 		'tdfield','tdfdir','fieldsample','campssample','use_pstd',...
-		'-v7.3');
+		save_format);
 	else
 		save(outfile,'fdtdgrid');
 	end
